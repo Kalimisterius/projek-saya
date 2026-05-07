@@ -1,0 +1,1664 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SMG — PT. Davy Primatehnik</title>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Barlow+Condensed:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg0: #080A0C;
+  --bg1: #0F1215;
+  --bg2: #161A1F;
+  --bg3: #1E242C;
+  --bg4: #252D38;
+  --border: #252D38;
+  --border2: #2E3844;
+  --yellow: #F5C518;
+  --yellow2: #FFD84D;
+  --orange: #E05A1B;
+  --cyan: #2DD4BF;
+  --red: #E54848;
+  --green: #3AC97A;
+  --text1: #EDF2F7;
+  --text2: #94A3B8;
+  --text3: #4A5568;
+  --mono: 'JetBrains Mono', monospace;
+  --head: 'Rajdhani', sans-serif;
+  --body: 'Barlow Condensed', sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg0);
+  color: var(--text1);
+  font-family: var(--body);
+  font-size: 15px;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg1); }
+::-webkit-scrollbar-thumb { background: var(--bg4); border-radius: 3px; }
+
+/* ===== HEADER ===== */
+#header {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: var(--bg1);
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; gap: 0;
+  height: 52px;
+}
+.hdr-brand {
+  display: flex; align-items: center; gap: 10px;
+  padding: 0 20px;
+  border-right: 1px solid var(--border);
+  height: 100%;
+  min-width: 230px;
+}
+.hdr-logo {
+  width: 32px; height: 32px;
+  background: var(--yellow);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--head); font-weight: 700; font-size: 18px;
+  color: #000; letter-spacing: -1px;
+  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+}
+.hdr-title { font-family: var(--head); font-weight: 700; font-size: 17px; letter-spacing: 0.5px; }
+.hdr-sub { font-size: 10px; color: var(--text3); font-family: var(--mono); letter-spacing: 1px; text-transform: uppercase; }
+.hdr-nav {
+  display: flex; align-items: center; gap: 2px;
+  padding: 0 16px; flex: 1;
+  height: 100%;
+  overflow-x: auto;
+}
+.hdr-nav::-webkit-scrollbar { height: 0; }
+.nav-btn {
+  display: flex; align-items: center; gap: 6px;
+  padding: 6px 12px; border-radius: 4px;
+  font-family: var(--body); font-size: 13px; font-weight: 600;
+  color: var(--text2); cursor: pointer; white-space: nowrap;
+  border: none; background: transparent;
+  transition: all 0.15s; letter-spacing: 0.3px;
+}
+.nav-btn:hover { background: var(--bg3); color: var(--text1); }
+.nav-btn.active { background: rgba(245,197,24,0.12); color: var(--yellow); }
+.nav-btn .dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--text3);
+}
+.nav-btn.active .dot { background: var(--yellow); }
+.hdr-right {
+  display: flex; align-items: center; gap: 12px;
+  padding: 0 20px;
+  border-left: 1px solid var(--border);
+  height: 100%;
+}
+#clock {
+  font-family: var(--mono); font-size: 13px;
+  color: var(--yellow); letter-spacing: 1px;
+}
+.user-chip {
+  display: flex; align-items: center; gap: 8px;
+}
+.user-avatar {
+  width: 28px; height: 28px; border-radius: 4px;
+  background: var(--bg4); border: 1px solid var(--border2);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--head); font-weight: 700; font-size: 12px;
+  color: var(--yellow);
+}
+.user-info { font-size: 12px; }
+.user-name { color: var(--text1); font-weight: 600; }
+.user-role { color: var(--text3); }
+
+/* ===== TICKER ===== */
+#ticker {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 100;
+  height: 28px; background: var(--bg1);
+  border-top: 1px solid var(--border);
+  overflow: hidden; display: flex; align-items: center;
+}
+.ticker-label {
+  padding: 0 12px; font-family: var(--head); font-size: 11px;
+  font-weight: 700; color: #000; background: var(--yellow);
+  height: 100%; display: flex; align-items: center;
+  letter-spacing: 1px; white-space: nowrap; flex-shrink: 0;
+}
+.ticker-wrap { flex: 1; overflow: hidden; }
+.ticker-inner {
+  display: flex; gap: 60px;
+  animation: ticker-scroll 40s linear infinite;
+  white-space: nowrap;
+}
+.ticker-item {
+  font-family: var(--mono); font-size: 11px;
+  color: var(--text2); white-space: nowrap;
+}
+.ticker-item span { color: var(--yellow); margin-right: 4px; }
+@keyframes ticker-scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* ===== MAIN ===== */
+#main { padding-top: 52px; padding-bottom: 28px; min-height: 100vh; }
+.page { display: none; }
+.page.active { display: block; }
+
+/* ===== HOME PAGE ===== */
+#page-home { padding: 40px 32px; }
+.home-hero {
+  text-align: center; margin-bottom: 40px;
+}
+.home-hero h1 {
+  font-family: var(--head); font-weight: 700; font-size: 42px;
+  letter-spacing: 2px; text-transform: uppercase;
+  line-height: 1;
+}
+.home-hero h1 span { color: var(--yellow); }
+.home-hero p {
+  color: var(--text2); font-size: 14px; margin-top: 8px;
+  font-family: var(--mono); letter-spacing: 1px;
+}
+
+/* ===== ECOSYSTEM DIAGRAM ===== */
+.ecosystem {
+  position: relative; width: 100%; max-width: 900px;
+  margin: 0 auto 48px;
+  aspect-ratio: 1 / 0.7;
+}
+.eco-svg { width: 100%; height: 100%; }
+
+/* Hub center */
+.hub-ring {
+  animation: hub-pulse 3s ease-in-out infinite;
+}
+@keyframes hub-pulse {
+  0%, 100% { opacity: 0.4; r: 56; }
+  50% { opacity: 0.8; r: 62; }
+}
+.hub-ring2 {
+  animation: hub-pulse2 3s ease-in-out infinite 0.5s;
+}
+@keyframes hub-pulse2 {
+  0%, 100% { opacity: 0.15; r: 70; }
+  50% { opacity: 0.3; r: 78; }
+}
+.dash-line {
+  stroke-dasharray: 6 4;
+  animation: dash-anim 2s linear infinite;
+}
+@keyframes dash-anim {
+  from { stroke-dashoffset: 0; }
+  to { stroke-dashoffset: -40; }
+}
+
+/* ===== MODULE CARDS ===== */
+.mod-card {
+  position: absolute;
+  width: 160px;
+  background: var(--bg2);
+  border: 1px solid var(--border2);
+  border-radius: 8px;
+  padding: 14px 16px;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-align: left;
+}
+.mod-card:hover {
+  background: var(--bg3);
+  border-color: var(--yellow);
+  transform: scale(1.04);
+  box-shadow: 0 0 24px rgba(245,197,24,0.1);
+}
+.mod-card:hover .mod-icon { color: var(--yellow); }
+.mod-icon {
+  font-size: 22px; margin-bottom: 8px;
+  color: var(--text2); transition: color 0.2s;
+}
+.mod-name {
+  font-family: var(--head); font-weight: 700; font-size: 13px;
+  text-transform: uppercase; letter-spacing: 0.5px;
+  line-height: 1.2; color: var(--text1);
+}
+.mod-count {
+  font-family: var(--mono); font-size: 11px;
+  color: var(--text3); margin-top: 4px;
+}
+.mod-badge {
+  display: inline-block; margin-top: 6px;
+  padding: 2px 8px; border-radius: 2px;
+  font-size: 10px; font-family: var(--mono); font-weight: 700;
+  letter-spacing: 0.5px;
+}
+.badge-yellow { background: rgba(245,197,24,0.15); color: var(--yellow); }
+.badge-green  { background: rgba(58,201,122,0.12); color: var(--green); }
+.badge-red    { background: rgba(229,72,72,0.12);  color: var(--red); }
+.badge-cyan   { background: rgba(45,212,191,0.12); color: var(--cyan); }
+
+/* Positioning for cards around hub */
+.mc-0 { top: 4%;  left: 0%; }
+.mc-1 { top: 4%;  right: 0%; }
+.mc-2 { top: 50%; left: -2%; transform: translateY(-50%); }
+.mc-3 { top: 50%; right: -2%; transform: translateY(-50%); }
+.mc-4 { bottom: 4%; left: 0%; }
+.mc-5 { bottom: 4%; right: 0%; }
+
+/* ===== STATS ROW ===== */
+.stats-row {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;
+  max-width: 900px; margin: 0 auto;
+}
+.stat-card {
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: 8px; padding: 16px 20px;
+}
+.stat-label {
+  font-size: 11px; font-family: var(--mono); color: var(--text3);
+  text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px;
+}
+.stat-val {
+  font-family: var(--head); font-weight: 700; font-size: 28px;
+  color: var(--text1); line-height: 1;
+}
+.stat-val.yellow { color: var(--yellow); }
+.stat-val.green  { color: var(--green); }
+.stat-val.cyan   { color: var(--cyan); }
+.stat-val.red    { color: var(--red); }
+.stat-sub {
+  font-size: 11px; color: var(--text3); margin-top: 4px;
+}
+
+/* ===== MODULE PAGE ===== */
+.mod-page { padding: 28px 32px; }
+.page-header {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 24px; padding-bottom: 20px;
+  border-bottom: 1px solid var(--border);
+}
+.page-header-left { display: flex; align-items: center; gap: 14px; }
+.page-icon {
+  width: 44px; height: 44px; background: rgba(245,197,24,0.1);
+  border: 1px solid rgba(245,197,24,0.3); border-radius: 8px;
+  display: flex; align-items: center; justify-content: center; font-size: 22px;
+}
+.page-title {
+  font-family: var(--head); font-weight: 700; font-size: 26px;
+  text-transform: uppercase; letter-spacing: 1px;
+}
+.page-breadcrumb {
+  font-family: var(--mono); font-size: 11px; color: var(--text3);
+  margin-top: 2px;
+}
+.btn-primary {
+  display: flex; align-items: center; gap: 8px;
+  padding: 9px 18px; border-radius: 4px;
+  background: var(--yellow); color: #000;
+  font-family: var(--head); font-weight: 700; font-size: 14px;
+  text-transform: uppercase; letter-spacing: 0.5px;
+  cursor: pointer; border: none; transition: all 0.15s;
+}
+.btn-primary:hover { background: var(--yellow2); }
+.btn-secondary {
+  display: flex; align-items: center; gap: 8px;
+  padding: 8px 16px; border-radius: 4px;
+  background: transparent; color: var(--text2);
+  font-family: var(--head); font-weight: 600; font-size: 13px;
+  border: 1px solid var(--border2); cursor: pointer; transition: all 0.15s;
+}
+.btn-secondary:hover { background: var(--bg3); color: var(--text1); }
+
+/* ===== TABLE ===== */
+.table-wrap {
+  background: var(--bg1); border: 1px solid var(--border);
+  border-radius: 8px; overflow: hidden;
+}
+.table-toolbar {
+  display: flex; align-items: center; gap: 10px;
+  padding: 14px 16px; border-bottom: 1px solid var(--border);
+}
+.search-box {
+  display: flex; align-items: center; gap: 8px;
+  background: var(--bg2); border: 1px solid var(--border2);
+  border-radius: 4px; padding: 7px 12px; flex: 1; max-width: 280px;
+}
+.search-box input {
+  background: none; border: none; outline: none;
+  color: var(--text1); font-family: var(--body); font-size: 14px;
+  width: 100%;
+}
+.search-box input::placeholder { color: var(--text3); }
+.search-icon { color: var(--text3); font-size: 16px; }
+.filter-select {
+  background: var(--bg2); border: 1px solid var(--border2);
+  border-radius: 4px; padding: 7px 12px;
+  color: var(--text2); font-family: var(--body); font-size: 13px;
+  outline: none; cursor: pointer;
+}
+table {
+  width: 100%; border-collapse: collapse;
+}
+thead tr {
+  background: var(--bg2);
+}
+th {
+  padding: 10px 16px; text-align: left;
+  font-family: var(--mono); font-size: 11px; font-weight: 500;
+  color: var(--text3); text-transform: uppercase; letter-spacing: 1px;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+td {
+  padding: 11px 16px;
+  font-size: 14px; color: var(--text2);
+  border-bottom: 1px solid var(--border);
+}
+tr:last-child td { border-bottom: none; }
+tbody tr { transition: background 0.1s; }
+tbody tr:hover { background: var(--bg2); }
+td.mono { font-family: var(--mono); font-size: 13px; }
+td.bold { color: var(--text1); font-weight: 600; }
+td.num { font-family: var(--mono); font-size: 13px; text-align: right; }
+.tbl-pagination {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 16px; border-top: 1px solid var(--border);
+  font-size: 12px; color: var(--text3); font-family: var(--mono);
+}
+.tbl-pages { display: flex; gap: 4px; }
+.pg-btn {
+  padding: 4px 9px; border-radius: 3px;
+  background: var(--bg2); border: 1px solid var(--border);
+  color: var(--text2); cursor: pointer; font-family: var(--mono); font-size: 12px;
+  transition: all 0.1s;
+}
+.pg-btn:hover, .pg-btn.active { background: var(--yellow); color: #000; border-color: var(--yellow); }
+
+/* ===== STATUS CHIPS ===== */
+.chip {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 3px 9px; border-radius: 3px;
+  font-family: var(--mono); font-size: 11px; font-weight: 600;
+  letter-spacing: 0.3px; text-transform: uppercase;
+}
+.chip-green  { background: rgba(58,201,122,0.12); color: var(--green); }
+.chip-yellow { background: rgba(245,197,24,0.12); color: var(--yellow); }
+.chip-red    { background: rgba(229,72,72,0.12); color: var(--red); }
+.chip-gray   { background: var(--bg4); color: var(--text2); }
+.chip-cyan   { background: rgba(45,212,191,0.12); color: var(--cyan); }
+.chip-dot {
+  width: 5px; height: 5px; border-radius: 50%;
+  background: currentColor;
+}
+
+/* ===== FORM MODAL ===== */
+.modal-overlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.7);
+  z-index: 200; display: none;
+  align-items: center; justify-content: center;
+}
+.modal-overlay.open { display: flex; }
+.modal {
+  background: var(--bg1); border: 1px solid var(--border2);
+  border-radius: 10px; width: 560px; max-width: 95vw;
+  max-height: 90vh; overflow-y: auto;
+}
+.modal-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 18px 24px; border-bottom: 1px solid var(--border);
+}
+.modal-title {
+  font-family: var(--head); font-weight: 700; font-size: 20px;
+  text-transform: uppercase; letter-spacing: 0.5px;
+}
+.modal-close {
+  width: 28px; height: 28px; border-radius: 4px;
+  background: var(--bg3); border: none; color: var(--text2);
+  cursor: pointer; font-size: 16px; display: flex;
+  align-items: center; justify-content: center; transition: all 0.1s;
+}
+.modal-close:hover { background: var(--red); color: #fff; }
+.modal-body { padding: 24px; }
+.form-row { margin-bottom: 16px; }
+.form-row label {
+  display: block; font-family: var(--mono); font-size: 11px;
+  color: var(--text3); text-transform: uppercase; letter-spacing: 0.8px;
+  margin-bottom: 6px;
+}
+.form-row input, .form-row select, .form-row textarea {
+  width: 100%; background: var(--bg2); border: 1px solid var(--border2);
+  border-radius: 4px; padding: 9px 12px;
+  color: var(--text1); font-family: var(--body); font-size: 14px; outline: none;
+  transition: border-color 0.15s;
+}
+.form-row input:focus, .form-row select:focus, .form-row textarea:focus {
+  border-color: var(--yellow);
+}
+.form-row textarea { resize: vertical; min-height: 80px; }
+.form-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.modal-footer {
+  display: flex; justify-content: flex-end; gap: 10px;
+  padding: 16px 24px; border-top: 1px solid var(--border);
+}
+
+/* ===== SUB-STATS ===== */
+.sub-stats {
+  display: grid; grid-template-columns: repeat(3,1fr); gap: 12px;
+  margin-bottom: 20px;
+}
+
+/* ===== STOK OPNAME ===== */
+.opname-grid {
+  display: grid; grid-template-columns: 1fr 2fr; gap: 16px;
+}
+.opname-info {
+  background: var(--bg1); border: 1px solid var(--border);
+  border-radius: 8px; padding: 20px;
+}
+.info-row {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 10px 0; border-bottom: 1px solid var(--border);
+  font-size: 13px;
+}
+.info-row:last-child { border-bottom: none; }
+.info-label { color: var(--text3); font-family: var(--mono); font-size: 11px; }
+.info-val { color: var(--text1); font-weight: 600; }
+.progress-bar {
+  width: 100%; height: 6px; background: var(--bg3);
+  border-radius: 3px; margin-top: 8px; overflow: hidden;
+}
+.progress-fill {
+  height: 100%; background: var(--yellow); border-radius: 3px;
+  transition: width 0.5s;
+}
+
+/* ===== MASTER BARANG: GRID ===== */
+.item-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px;
+}
+.item-card {
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: 8px; padding: 16px;
+  transition: all 0.2s; cursor: pointer;
+}
+.item-card:hover {
+  border-color: var(--yellow); transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+}
+.item-code {
+  font-family: var(--mono); font-size: 11px; color: var(--text3);
+  margin-bottom: 6px;
+}
+.item-name {
+  font-family: var(--head); font-weight: 700; font-size: 16px;
+  color: var(--text1); margin-bottom: 4px;
+}
+.item-cat {
+  font-size: 12px; color: var(--text3); margin-bottom: 12px;
+}
+.item-stock-row {
+  display: flex; justify-content: space-between; align-items: center;
+}
+.item-stock-num {
+  font-family: var(--mono); font-size: 18px; font-weight: 700;
+}
+
+/* ===== LAPORAN ===== */
+.chart-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 20px; }
+.chart-card {
+  background: var(--bg1); border: 1px solid var(--border); border-radius: 8px; padding: 20px;
+}
+.chart-title {
+  font-family: var(--head); font-weight: 700; font-size: 14px;
+  text-transform: uppercase; letter-spacing: 0.5px; color: var(--text2); margin-bottom: 16px;
+}
+.bar-chart { display: flex; flex-direction: column; gap: 10px; }
+.bar-row { display: flex; align-items: center; gap: 10px; }
+.bar-label { width: 80px; font-family: var(--mono); font-size: 11px; color: var(--text3); flex-shrink: 0; }
+.bar-track { flex: 1; height: 8px; background: var(--bg3); border-radius: 4px; overflow: hidden; }
+.bar-fill { height: 100%; border-radius: 4px; transition: width 0.5s; }
+.bar-val { width: 45px; text-align: right; font-family: var(--mono); font-size: 11px; color: var(--text2); }
+
+/* ===== VIEW TOGGLE ===== */
+.view-toggle {
+  display: flex; background: var(--bg2); border: 1px solid var(--border);
+  border-radius: 4px; overflow: hidden;
+}
+.vt-btn {
+  padding: 7px 12px; border: none; cursor: pointer;
+  background: transparent; color: var(--text3); font-size: 16px;
+  transition: all 0.1s;
+}
+.vt-btn.active { background: var(--yellow); color: #000; }
+
+/* ===== NOTIFICATION DOT ===== */
+.notif { position: relative; }
+.notif::after {
+  content: ''; position: absolute; top: 2px; right: 2px;
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--red); border: 1px solid var(--bg1);
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header id="header">
+  <div class="hdr-brand">
+    <div class="hdr-logo">DP</div>
+    <div>
+      <div class="hdr-title">SMG DAVY</div>
+      <div class="hdr-sub">Gudang &amp; Persediaan</div>
+    </div>
+  </div>
+  <nav class="hdr-nav">
+    <button class="nav-btn active" onclick="showPage('home')"><span class="dot"></span>Dashboard</button>
+    <button class="nav-btn" onclick="showPage('terima')"><span class="dot"></span>Penerimaan</button>
+    <button class="nav-btn" onclick="showPage('keluar')"><span class="dot"></span>Pengeluaran</button>
+    <button class="nav-btn" onclick="showPage('retur')"><span class="dot"></span>Retur</button>
+    <button class="nav-btn" onclick="showPage('laporan')"><span class="dot"></span>Laporan Stok</button>
+    <button class="nav-btn" onclick="showPage('opname')"><span class="dot"></span>Stok Opname</button>
+    <button class="nav-btn" onclick="showPage('master')"><span class="dot"></span>Master Barang</button>
+  </nav>
+  <div class="hdr-right">
+    <span id="clock">--:--:--</span>
+    <div class="user-chip">
+      <div class="user-avatar">AG</div>
+      <div class="user-info">
+        <div class="user-name">Admin Gudang</div>
+        <div class="user-role">PT. Davy Primatehnik</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- MODAL: TERIMA BARANG -->
+<div class="modal-overlay" id="modal-terima">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">🏭 Terima Barang Baru</div>
+      <button class="modal-close" onclick="closeModal('modal-terima')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-row">
+        <label>No. Dokumen Penerimaan</label>
+        <input type="text" value="TRB-2025-0412" readonly style="color:var(--yellow)">
+      </div>
+      <div class="form-grid-2">
+        <div class="form-row">
+          <label>Tanggal Terima</label>
+          <input type="date" id="f-tgl-terima">
+        </div>
+        <div class="form-row">
+          <label>No. PO / Surat Jalan</label>
+          <input type="text" placeholder="SJ-2025-XXXX">
+        </div>
+      </div>
+      <div class="form-row">
+        <label>Nama Supplier</label>
+        <select>
+          <option>PT. Sinar Teknik Utama</option>
+          <option>CV. Maju Jaya Industri</option>
+          <option>PT. Global Parts Indonesia</option>
+          <option>UD. Teknik Mandiri</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <label>Barang</label>
+        <select>
+          <option>BOLT-M10-50 — Baut M10x50mm</option>
+          <option>PUMP-HYD-001 — Pompa Hidrolik 5HP</option>
+          <option>VALVE-BALL-3/4 — Valve Ball 3/4 inch</option>
+          <option>SEAL-NBR-50 — Seal NBR 50mm</option>
+        </select>
+      </div>
+      <div class="form-grid-2">
+        <div class="form-row">
+          <label>Jumlah Terima</label>
+          <input type="number" placeholder="0" min="1">
+        </div>
+        <div class="form-row">
+          <label>Satuan</label>
+          <select><option>Pcs</option><option>Box</option><option>Kg</option><option>Liter</option><option>Set</option></select>
+        </div>
+      </div>
+      <div class="form-row">
+        <label>Kondisi Barang</label>
+        <select><option>Baik / Good</option><option>Ada Kerusakan Minor</option><option>Rusak / Retur</option></select>
+      </div>
+      <div class="form-row">
+        <label>Catatan</label>
+        <textarea placeholder="Catatan penerimaan..."></textarea>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-secondary" onclick="closeModal('modal-terima')">Batal</button>
+      <button class="btn-primary" onclick="saveAndClose('modal-terima')">✓ Simpan Penerimaan</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: KELUAR BARANG -->
+<div class="modal-overlay" id="modal-keluar">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">📤 Pengeluaran Barang</div>
+      <button class="modal-close" onclick="closeModal('modal-keluar')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-row">
+        <label>No. Dokumen Pengeluaran</label>
+        <input type="text" value="KLR-2025-0315" readonly style="color:var(--yellow)">
+      </div>
+      <div class="form-grid-2">
+        <div class="form-row">
+          <label>Tanggal Keluar</label>
+          <input type="date">
+        </div>
+        <div class="form-row">
+          <label>No. Permintaan Barang</label>
+          <input type="text" placeholder="PM-2025-XXXX">
+        </div>
+      </div>
+      <div class="form-row">
+        <label>Divisi / Departemen</label>
+        <select>
+          <option>Engineering</option><option>Maintenance</option>
+          <option>Produksi</option><option>Workshop</option><option>Proyek Lapangan</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <label>Nama Pemohon</label>
+        <input type="text" placeholder="Nama pemohon barang">
+      </div>
+      <div class="form-row">
+        <label>Barang</label>
+        <select>
+          <option>BOLT-M10-50 — Baut M10x50mm</option>
+          <option>PUMP-HYD-001 — Pompa Hidrolik 5HP</option>
+          <option>VALVE-BALL-3/4 — Valve Ball 3/4 inch</option>
+          <option>SEAL-NBR-50 — Seal NBR 50mm</option>
+        </select>
+      </div>
+      <div class="form-grid-2">
+        <div class="form-row">
+          <label>Jumlah Keluar</label>
+          <input type="number" placeholder="0" min="1">
+        </div>
+        <div class="form-row">
+          <label>Satuan</label>
+          <select><option>Pcs</option><option>Box</option><option>Kg</option><option>Liter</option><option>Set</option></select>
+        </div>
+      </div>
+      <div class="form-row">
+        <label>Tujuan / Keperluan</label>
+        <textarea placeholder="Deskripsi penggunaan barang..."></textarea>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-secondary" onclick="closeModal('modal-keluar')">Batal</button>
+      <button class="btn-primary" onclick="saveAndClose('modal-keluar')">✓ Proses Pengeluaran</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: RETUR BARANG -->
+<div class="modal-overlay" id="modal-retur">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">🔄 Retur Barang</div>
+      <button class="modal-close" onclick="closeModal('modal-retur')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-row">
+        <label>No. Dokumen Retur</label>
+        <input type="text" value="RTR-2025-0089" readonly style="color:var(--yellow)">
+      </div>
+      <div class="form-grid-2">
+        <div class="form-row">
+          <label>Tanggal Retur</label>
+          <input type="date">
+        </div>
+        <div class="form-row">
+          <label>Jenis Retur</label>
+          <select>
+            <option>Retur ke Supplier</option>
+            <option>Retur dari Divisi</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <label>Referensi Dokumen Asal</label>
+        <input type="text" placeholder="No. TRB / KLR">
+      </div>
+      <div class="form-row">
+        <label>Barang</label>
+        <select>
+          <option>BOLT-M10-50 — Baut M10x50mm</option>
+          <option>PUMP-HYD-001 — Pompa Hidrolik 5HP</option>
+          <option>SEAL-NBR-50 — Seal NBR 50mm</option>
+        </select>
+      </div>
+      <div class="form-grid-2">
+        <div class="form-row">
+          <label>Jumlah Retur</label>
+          <input type="number" placeholder="0">
+        </div>
+        <div class="form-row">
+          <label>Alasan Retur</label>
+          <select>
+            <option>Barang Rusak</option>
+            <option>Tidak Sesuai Spesifikasi</option>
+            <option>Kelebihan Order</option>
+            <option>Kadaluarsa</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <label>Keterangan</label>
+        <textarea placeholder="Detail alasan retur..."></textarea>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-secondary" onclick="closeModal('modal-retur')">Batal</button>
+      <button class="btn-primary" onclick="saveAndClose('modal-retur')">✓ Catat Retur</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: MASTER BARANG -->
+<div class="modal-overlay" id="modal-master">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">➕ Tambah Master Barang</div>
+      <button class="modal-close" onclick="closeModal('modal-master')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-grid-2">
+        <div class="form-row">
+          <label>Kode Barang</label>
+          <input type="text" placeholder="cth: PUMP-HYD-002">
+        </div>
+        <div class="form-row">
+          <label>Kategori</label>
+          <select>
+            <option>Mekanik</option><option>Elektrikal</option>
+            <option>Pneumatik</option><option>Hidrolik</option>
+            <option>Seal & Gasket</option><option>Alat Tangan</option><option>Consumable</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <label>Nama Barang</label>
+        <input type="text" placeholder="Nama lengkap barang">
+      </div>
+      <div class="form-row">
+        <label>Spesifikasi / Deskripsi</label>
+        <textarea placeholder="Spesifikasi teknis barang..."></textarea>
+      </div>
+      <div class="form-grid-2">
+        <div class="form-row">
+          <label>Satuan</label>
+          <select><option>Pcs</option><option>Box</option><option>Kg</option><option>Liter</option><option>Set</option><option>Meter</option></select>
+        </div>
+        <div class="form-row">
+          <label>Lokasi Rak</label>
+          <input type="text" placeholder="cth: A-01-03">
+        </div>
+      </div>
+      <div class="form-grid-2">
+        <div class="form-row">
+          <label>Stok Minimum</label>
+          <input type="number" placeholder="0">
+        </div>
+        <div class="form-row">
+          <label>Stok Awal</label>
+          <input type="number" placeholder="0">
+        </div>
+      </div>
+      <div class="form-row">
+        <label>Supplier Utama</label>
+        <select>
+          <option>PT. Sinar Teknik Utama</option>
+          <option>CV. Maju Jaya Industri</option>
+          <option>PT. Global Parts Indonesia</option>
+        </select>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-secondary" onclick="closeModal('modal-master')">Batal</button>
+      <button class="btn-primary" onclick="saveAndClose('modal-master')">✓ Tambah Barang</button>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<main id="main">
+
+  <!-- ======================== HOME ======================== -->
+  <div id="page-home" class="page active">
+    <div style="padding: 32px 32px 0;">
+      <div class="home-hero">
+        <h1>SISTEM MANAJEMEN <span>GUDANG</span></h1>
+        <p>PT. DAVY PRIMATEHNIK — DIVISI GUDANG &amp; PERSEDIAAN BARANG</p>
+      </div>
+    </div>
+
+    <!-- ECOSYSTEM DIAGRAM -->
+    <div class="ecosystem">
+      <svg class="eco-svg" viewBox="0 0 900 630" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Background grid lines -->
+        <defs>
+          <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+            <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1A2028" stroke-width="0.5"/>
+          </pattern>
+        </defs>
+        <rect width="900" height="630" fill="url(#grid)"/>
+
+        <!-- Outer glow ring -->
+        <circle cx="450" cy="315" r="78" fill="rgba(245,197,24,0.04)" stroke="#F5C518" stroke-width="0.5" class="hub-ring2"/>
+        <!-- Mid ring -->
+        <circle cx="450" cy="315" r="62" fill="rgba(245,197,24,0.06)" stroke="#F5C518" stroke-width="1" class="hub-ring"/>
+        <!-- Hub circle -->
+        <circle cx="450" cy="315" r="48" fill="#0F1215" stroke="#F5C518" stroke-width="2"/>
+        <!-- Hub hexagon -->
+        <polygon points="450,276 481,294 481,336 450,354 419,336 419,294" fill="#F5C518"/>
+        <!-- Hub text -->
+        <text x="450" y="309" text-anchor="middle" fill="#000" font-family="Rajdhani,sans-serif" font-weight="700" font-size="16" letter-spacing="1">SMG</text>
+        <text x="450" y="328" text-anchor="middle" fill="#000" font-family="Rajdhani,sans-serif" font-weight="500" font-size="10" letter-spacing="2">DAVY</text>
+
+        <!-- Connection lines (dashed, animated) -->
+        <!-- TL: Penerimaan -->
+        <line x1="411" y1="285" x2="235" y2="158" stroke="#F5C518" stroke-width="1.5" stroke-opacity="0.4" stroke-dasharray="6 4" class="dash-line"/>
+        <!-- TR: Pengeluaran -->
+        <line x1="489" y1="285" x2="668" y2="158" stroke="#3AC97A" stroke-width="1.5" stroke-opacity="0.4" stroke-dasharray="6 4" class="dash-line" style="animation-delay:-0.5s"/>
+        <!-- ML: Retur -->
+        <line x1="402" y1="315" x2="195" y2="315" stroke="#E54848" stroke-width="1.5" stroke-opacity="0.4" stroke-dasharray="6 4" class="dash-line" style="animation-delay:-1s"/>
+        <!-- MR: Laporan -->
+        <line x1="498" y1="315" x2="706" y2="315" stroke="#2DD4BF" stroke-width="1.5" stroke-opacity="0.4" stroke-dasharray="6 4" class="dash-line" style="animation-delay:-1.5s"/>
+        <!-- BL: Stok Opname -->
+        <line x1="411" y1="345" x2="235" y2="472" stroke="#F5C518" stroke-width="1.5" stroke-opacity="0.4" stroke-dasharray="6 4" class="dash-line" style="animation-delay:-2s"/>
+        <!-- BR: Master Barang -->
+        <line x1="489" y1="345" x2="668" y2="472" stroke="#2DD4BF" stroke-width="1.5" stroke-opacity="0.4" stroke-dasharray="6 4" class="dash-line" style="animation-delay:-2.5s"/>
+
+        <!-- Module card placeholders in SVG (invisible, used for line endpoints) -->
+        <!-- These are visual only; actual cards are HTML below -->
+      </svg>
+
+      <!-- MODULE CARDS (HTML positioned) -->
+      <div class="mod-card mc-0" onclick="showPage('terima')">
+        <div class="mod-icon">🏭</div>
+        <div class="mod-name">Penerimaan Barang</div>
+        <div class="mod-count">28 transaksi bulan ini</div>
+        <span class="mod-badge badge-yellow">MASUK</span>
+      </div>
+      <div class="mod-card mc-1" onclick="showPage('keluar')">
+        <div class="mod-icon">📤</div>
+        <div class="mod-name">Pengeluaran Barang</div>
+        <div class="mod-count">41 transaksi bulan ini</div>
+        <span class="mod-badge badge-green">KELUAR</span>
+      </div>
+      <div class="mod-card mc-2" onclick="showPage('retur')">
+        <div class="mod-icon">🔄</div>
+        <div class="mod-name">Retur Barang</div>
+        <div class="mod-count">5 retur pending</div>
+        <span class="mod-badge badge-red">RETUR</span>
+      </div>
+      <div class="mod-card mc-3" onclick="showPage('laporan')">
+        <div class="mod-icon">📊</div>
+        <div class="mod-name">Laporan Stok</div>
+        <div class="mod-count">Update realtime</div>
+        <span class="mod-badge badge-cyan">LAPORAN</span>
+      </div>
+      <div class="mod-card mc-4" onclick="showPage('opname')">
+        <div class="mod-icon">🔍</div>
+        <div class="mod-name">Stok Opname</div>
+        <div class="mod-count">Periode Apr 2025</div>
+        <span class="mod-badge badge-yellow">OPNAME</span>
+      </div>
+      <div class="mod-card mc-5" onclick="showPage('master')">
+        <div class="mod-icon">🗄️</div>
+        <div class="mod-name">Master Barang</div>
+        <div class="mod-count">312 item terdaftar</div>
+        <span class="mod-badge badge-cyan">MASTER</span>
+      </div>
+    </div>
+
+    <!-- STATS -->
+    <div style="padding: 0 32px;">
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-label">Total Stok Aktif</div>
+          <div class="stat-val yellow">312</div>
+          <div class="stat-sub">item terdaftar</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Nilai Stok Estimasi</div>
+          <div class="stat-val green">Rp 4.2M</div>
+          <div class="stat-sub">bulan April 2025</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Stok Kritis</div>
+          <div class="stat-val red">14</div>
+          <div class="stat-sub">di bawah minimum</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Transaksi Hari Ini</div>
+          <div class="stat-val cyan">7</div>
+          <div class="stat-sub">3 masuk · 4 keluar</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================== PENERIMAAN ======================== -->
+  <div id="page-terima" class="page mod-page">
+    <div class="page-header">
+      <div class="page-header-left">
+        <div class="page-icon">🏭</div>
+        <div>
+          <div class="page-title">Penerimaan Barang</div>
+          <div class="page-breadcrumb">SMG DAVY / PENERIMAAN</div>
+        </div>
+      </div>
+      <button class="btn-primary" onclick="openModal('modal-terima')">+ Terima Barang</button>
+    </div>
+    <div class="sub-stats">
+      <div class="stat-card">
+        <div class="stat-label">Total Penerimaan Bulan Ini</div>
+        <div class="stat-val yellow">28</div>
+        <div class="stat-sub">dokumen</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Pending Verifikasi</div>
+        <div class="stat-val red">3</div>
+        <div class="stat-sub">perlu dicek</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Supplier Aktif</div>
+        <div class="stat-val cyan">12</div>
+        <div class="stat-sub">bulan ini</div>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <div class="table-toolbar">
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input type="text" placeholder="Cari no. dokumen / barang...">
+        </div>
+        <select class="filter-select">
+          <option>Semua Status</option>
+          <option>Selesai</option>
+          <option>Pending</option>
+          <option>Retur</option>
+        </select>
+        <select class="filter-select">
+          <option>April 2025</option>
+          <option>Maret 2025</option>
+          <option>Februari 2025</option>
+        </select>
+      </div>
+      <table>
+        <thead><tr>
+          <th>No. Dokumen</th><th>Tanggal</th><th>Supplier</th>
+          <th>Barang</th><th>Qty</th><th>Satuan</th>
+          <th>Status</th><th>Aksi</th>
+        </tr></thead>
+        <tbody id="tbl-terima"></tbody>
+      </table>
+      <div class="tbl-pagination">
+        <span>Menampilkan 1–10 dari 28 record</span>
+        <div class="tbl-pages">
+          <button class="pg-btn active">1</button>
+          <button class="pg-btn">2</button>
+          <button class="pg-btn">3</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================== PENGELUARAN ======================== -->
+  <div id="page-keluar" class="page mod-page">
+    <div class="page-header">
+      <div class="page-header-left">
+        <div class="page-icon">📤</div>
+        <div>
+          <div class="page-title">Pengeluaran Barang</div>
+          <div class="page-breadcrumb">SMG DAVY / PENGELUARAN</div>
+        </div>
+      </div>
+      <button class="btn-primary" onclick="openModal('modal-keluar')">+ Keluarkan Barang</button>
+    </div>
+    <div class="sub-stats">
+      <div class="stat-card">
+        <div class="stat-label">Total Pengeluaran Bulan Ini</div>
+        <div class="stat-val yellow">41</div>
+        <div class="stat-sub">dokumen</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Divisi Terbanyak</div>
+        <div class="stat-val green" style="font-size:18px">Engineering</div>
+        <div class="stat-sub">18 permintaan</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Barang Terbanyak Keluar</div>
+        <div class="stat-val cyan" style="font-size:16px">BOLT-M10</div>
+        <div class="stat-sub">120 pcs bulan ini</div>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <div class="table-toolbar">
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input type="text" placeholder="Cari dokumen / barang / divisi...">
+        </div>
+        <select class="filter-select">
+          <option>Semua Divisi</option>
+          <option>Engineering</option>
+          <option>Maintenance</option>
+          <option>Produksi</option>
+          <option>Workshop</option>
+        </select>
+      </div>
+      <table>
+        <thead><tr>
+          <th>No. Dokumen</th><th>Tanggal</th><th>Divisi</th>
+          <th>Pemohon</th><th>Barang</th><th>Qty</th>
+          <th>Status</th><th>Aksi</th>
+        </tr></thead>
+        <tbody id="tbl-keluar"></tbody>
+      </table>
+      <div class="tbl-pagination">
+        <span>Menampilkan 1–10 dari 41 record</span>
+        <div class="tbl-pages">
+          <button class="pg-btn active">1</button>
+          <button class="pg-btn">2</button>
+          <button class="pg-btn">3</button>
+          <button class="pg-btn">4</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================== RETUR ======================== -->
+  <div id="page-retur" class="page mod-page">
+    <div class="page-header">
+      <div class="page-header-left">
+        <div class="page-icon">🔄</div>
+        <div>
+          <div class="page-title">Retur Barang</div>
+          <div class="page-breadcrumb">SMG DAVY / RETUR</div>
+        </div>
+      </div>
+      <button class="btn-primary" onclick="openModal('modal-retur')">+ Catat Retur</button>
+    </div>
+    <div class="sub-stats">
+      <div class="stat-card">
+        <div class="stat-label">Total Retur Bulan Ini</div>
+        <div class="stat-val yellow">8</div>
+        <div class="stat-sub">dokumen</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Pending Proses</div>
+        <div class="stat-val red">5</div>
+        <div class="stat-sub">menunggu konfirmasi</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Retur ke Supplier</div>
+        <div class="stat-val cyan">3</div>
+        <div class="stat-sub">dari divisi: 5</div>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <div class="table-toolbar">
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input type="text" placeholder="Cari dokumen retur...">
+        </div>
+        <select class="filter-select">
+          <option>Semua Jenis</option>
+          <option>Retur ke Supplier</option>
+          <option>Retur dari Divisi</option>
+        </select>
+        <select class="filter-select">
+          <option>Semua Status</option>
+          <option>Pending</option>
+          <option>Selesai</option>
+        </select>
+      </div>
+      <table>
+        <thead><tr>
+          <th>No. Retur</th><th>Tanggal</th><th>Jenis</th>
+          <th>Ref. Dokumen</th><th>Barang</th><th>Qty</th>
+          <th>Alasan</th><th>Status</th>
+        </tr></thead>
+        <tbody id="tbl-retur"></tbody>
+      </table>
+      <div class="tbl-pagination">
+        <span>Menampilkan 1–8 dari 8 record</span>
+        <div class="tbl-pages">
+          <button class="pg-btn active">1</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================== LAPORAN ======================== -->
+  <div id="page-laporan" class="page mod-page">
+    <div class="page-header">
+      <div class="page-header-left">
+        <div class="page-icon">📊</div>
+        <div>
+          <div class="page-title">Laporan Stok</div>
+          <div class="page-breadcrumb">SMG DAVY / LAPORAN</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px">
+        <button class="btn-secondary">⬇ Export Excel</button>
+        <button class="btn-secondary">🖨 Print PDF</button>
+      </div>
+    </div>
+
+    <!-- Charts -->
+    <div class="chart-grid">
+      <div class="chart-card">
+        <div class="chart-title">📈 Penerimaan vs Pengeluaran (Bulan Ini)</div>
+        <div class="bar-chart" id="chart-masuk-keluar"></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-title">🏷 Stok per Kategori</div>
+        <div class="bar-chart" id="chart-kategori"></div>
+      </div>
+    </div>
+
+    <!-- Stok Table -->
+    <div class="table-wrap">
+      <div class="table-toolbar">
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input type="text" placeholder="Cari kode / nama barang...">
+        </div>
+        <select class="filter-select">
+          <option>Semua Kategori</option>
+          <option>Mekanik</option><option>Elektrikal</option>
+          <option>Hidrolik</option><option>Pneumatik</option>
+        </select>
+        <select class="filter-select">
+          <option>Semua Status Stok</option>
+          <option>Normal</option>
+          <option>Kritis</option>
+          <option>Overstock</option>
+        </select>
+      </div>
+      <table>
+        <thead><tr>
+          <th>Kode Barang</th><th>Nama Barang</th><th>Kategori</th>
+          <th>Stok Masuk</th><th>Stok Keluar</th><th>Stok Akhir</th>
+          <th>Min Stok</th><th>Status</th>
+        </tr></thead>
+        <tbody id="tbl-laporan"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ======================== STOK OPNAME ======================== -->
+  <div id="page-opname" class="page mod-page">
+    <div class="page-header">
+      <div class="page-header-left">
+        <div class="page-icon">🔍</div>
+        <div>
+          <div class="page-title">Stok Opname</div>
+          <div class="page-breadcrumb">SMG DAVY / STOK OPNAME — PERIODE APRIL 2025</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px">
+        <button class="btn-secondary">⬇ Download Form</button>
+        <button class="btn-primary">✓ Finalisasi Opname</button>
+      </div>
+    </div>
+    <div class="opname-grid">
+      <div>
+        <div class="opname-info">
+          <div style="font-family:var(--head);font-weight:700;font-size:16px;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:16px;color:var(--yellow)">🔍 Info Opname</div>
+          <div class="info-row">
+            <span class="info-label">Periode</span>
+            <span class="info-val">April 2025</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Status</span>
+            <span class="chip chip-yellow"><span class="chip-dot"></span>Berlangsung</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Petugas</span>
+            <span class="info-val">Admin Gudang</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Total Item</span>
+            <span class="info-val">312 item</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Sudah Diperiksa</span>
+            <span class="info-val" style="color:var(--green)">248 item</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Selisih Ditemukan</span>
+            <span class="info-val" style="color:var(--red)">7 item</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Progress</span>
+            <span class="info-val">79.5%</span>
+          </div>
+          <div class="progress-bar" style="margin-top:12px">
+            <div class="progress-fill" style="width:79.5%"></div>
+          </div>
+        </div>
+      </div>
+      <div class="table-wrap" style="align-self:start">
+        <div class="table-toolbar">
+          <div class="search-box">
+            <span class="search-icon">🔍</span>
+            <input type="text" placeholder="Cari barang...">
+          </div>
+          <select class="filter-select">
+            <option>Semua</option>
+            <option>Sesuai</option>
+            <option>Selisih +</option>
+            <option>Selisih −</option>
+            <option>Belum Dicek</option>
+          </select>
+        </div>
+        <table>
+          <thead><tr>
+            <th>Kode</th><th>Nama Barang</th>
+            <th>Stok Sistem</th><th>Stok Fisik</th>
+            <th>Selisih</th><th>Keterangan</th>
+          </tr></thead>
+          <tbody id="tbl-opname"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================== MASTER BARANG ======================== -->
+  <div id="page-master" class="page mod-page">
+    <div class="page-header">
+      <div class="page-header-left">
+        <div class="page-icon">🗄️</div>
+        <div>
+          <div class="page-title">Master Barang</div>
+          <div class="page-breadcrumb">SMG DAVY / MASTER BARANG</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center">
+        <div class="view-toggle">
+          <button class="vt-btn active" id="vt-grid" onclick="setView('grid')">⊞</button>
+          <button class="vt-btn" id="vt-list" onclick="setView('list')">☰</button>
+        </div>
+        <button class="btn-primary" onclick="openModal('modal-master')">+ Tambah Barang</button>
+      </div>
+    </div>
+    <div class="sub-stats">
+      <div class="stat-card">
+        <div class="stat-label">Total Item Terdaftar</div>
+        <div class="stat-val yellow">312</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Stok Kritis</div>
+        <div class="stat-val red">14</div>
+        <div class="stat-sub">di bawah minimum</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Item Aktif</div>
+        <div class="stat-val green">298</div>
+      </div>
+    </div>
+
+    <!-- Search for master -->
+    <div style="display:flex;gap:10px;margin-bottom:16px;align-items:center">
+      <div class="search-box" style="max-width:100%;flex:1">
+        <span class="search-icon">🔍</span>
+        <input type="text" placeholder="Cari kode / nama barang / kategori..." id="master-search" oninput="filterMaster()">
+      </div>
+      <select class="filter-select" id="master-cat" onchange="filterMaster()">
+        <option value="">Semua Kategori</option>
+        <option>Mekanik</option><option>Elektrikal</option>
+        <option>Hidrolik</option><option>Pneumatik</option>
+        <option>Seal & Gasket</option><option>Alat Tangan</option><option>Consumable</option>
+      </select>
+    </div>
+    <div id="master-grid-view">
+      <div class="item-grid" id="item-grid"></div>
+    </div>
+    <div id="master-list-view" style="display:none">
+      <div class="table-wrap">
+        <table>
+          <thead><tr>
+            <th>Kode</th><th>Nama Barang</th><th>Kategori</th>
+            <th>Satuan</th><th>Lokasi Rak</th>
+            <th>Min Stok</th><th>Stok Saat Ini</th><th>Status</th>
+          </tr></thead>
+          <tbody id="tbl-master"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- TICKER -->
+<div id="ticker">
+  <div class="ticker-label">▶ LIVE INFO</div>
+  <div class="ticker-wrap">
+    <div class="ticker-inner" id="ticker-inner"></div>
+  </div>
+</div>
+
+<script>
+// ===== DATA =====
+const dataItems = [
+  { kode:'BOLT-M10-50', nama:'Baut M10x50mm', kat:'Mekanik', sat:'Pcs', rak:'A-01-01', min:50, stok:183, status:'normal' },
+  { kode:'PUMP-HYD-001', nama:'Pompa Hidrolik 5HP', kat:'Hidrolik', sat:'Unit', rak:'B-02-01', min:2, stok:1, status:'kritis' },
+  { kode:'VALVE-BALL-3/4', nama:'Valve Ball 3/4 inch', kat:'Mekanik', sat:'Pcs', rak:'A-03-02', min:10, stok:24, status:'normal' },
+  { kode:'SEAL-NBR-50', nama:'Seal NBR 50mm', kat:'Seal & Gasket', sat:'Pcs', rak:'C-01-03', min:20, stok:8, status:'kritis' },
+  { kode:'CABLE-NYY-4X6', nama:'Kabel NYY 4x6mm', kat:'Elektrikal', sat:'Meter', rak:'D-01-01', min:100, stok:340, status:'normal' },
+  { kode:'BEARING-6204', nama:'Bearing 6204 SKF', kat:'Mekanik', sat:'Pcs', rak:'A-02-04', min:5, stok:18, status:'normal' },
+  { kode:'OIL-HYD-46', nama:'Oli Hidrolik ISO 46', kat:'Consumable', sat:'Liter', rak:'E-01-01', min:50, stok:120, status:'normal' },
+  { kode:'BELT-V-A48', nama:'V-Belt A48', kat:'Mekanik', sat:'Pcs', rak:'A-04-02', min:4, stok:2, status:'kritis' },
+  { kode:'CYL-PNEU-63', nama:'Silinder Pneumatik 63mm', kat:'Pneumatik', sat:'Pcs', rak:'F-01-02', min:2, stok:5, status:'normal' },
+  { kode:'FILTER-HYD-10', nama:'Filter Hidrolik 10 Micron', kat:'Hidrolik', sat:'Pcs', rak:'B-03-01', min:4, stok:3, status:'kritis' },
+  { kode:'MOTOR-3P-2.2KW', nama:'Motor Listrik 3Phase 2.2kW', kat:'Elektrikal', sat:'Unit', rak:'D-02-01', min:1, stok:2, status:'normal' },
+  { kode:'GREASE-SKF-1KG', nama:'Grease SKF LGMT2 1Kg', kat:'Consumable', sat:'Kaleng', rak:'E-02-01', min:5, stok:14, status:'normal' },
+  { kode:'WRENCH-17', nama:'Kunci Ring 17mm', kat:'Alat Tangan', sat:'Pcs', rak:'G-01-01', min:2, stok:6, status:'normal' },
+  { kode:'HOSE-HYD-3/4', nama:'Selang Hidrolik 3/4"', kat:'Hidrolik', sat:'Meter', rak:'B-01-02', min:10, stok:4, status:'kritis' },
+  { kode:'CONTACTOR-18A', nama:'Contactor Schneider 18A', kat:'Elektrikal', sat:'Pcs', rak:'D-03-02', min:2, stok:7, status:'normal' },
+];
+
+const dataTerima = [
+  { doc:'TRB-2025-0401', tgl:'01 Apr 2025', supplier:'PT. Sinar Teknik Utama', barang:'Baut M10x50mm', qty:200, sat:'Pcs', status:'selesai' },
+  { doc:'TRB-2025-0398', tgl:'28 Mar 2025', supplier:'CV. Maju Jaya Industri', barang:'Oli Hidrolik ISO 46', qty:200, sat:'Liter', status:'selesai' },
+  { doc:'TRB-2025-0395', tgl:'26 Mar 2025', supplier:'PT. Global Parts Indonesia', barang:'Bearing 6204 SKF', qty:20, sat:'Pcs', status:'selesai' },
+  { doc:'TRB-2025-0392', tgl:'24 Mar 2025', supplier:'PT. Sinar Teknik Utama', barang:'Kabel NYY 4x6mm', qty:500, sat:'Meter', status:'selesai' },
+  { doc:'TRB-2025-0388', tgl:'20 Mar 2025', supplier:'UD. Teknik Mandiri', barang:'Filter Hidrolik 10 Micron', qty:10, sat:'Pcs', status:'pending' },
+  { doc:'TRB-2025-0385', tgl:'18 Mar 2025', supplier:'CV. Maju Jaya Industri', barang:'Grease SKF LGMT2', qty:20, sat:'Kaleng', status:'selesai' },
+  { doc:'TRB-2025-0381', tgl:'15 Mar 2025', supplier:'PT. Global Parts Indonesia', barang:'Contactor Schneider 18A', qty:5, sat:'Pcs', status:'selesai' },
+  { doc:'TRB-2025-0377', tgl:'12 Mar 2025', supplier:'PT. Sinar Teknik Utama', barang:'V-Belt A48', qty:10, sat:'Pcs', status:'retur' },
+];
+
+const dataKeluar = [
+  { doc:'KLR-2025-0311', tgl:'02 Apr 2025', div:'Engineering', pemohon:'Budi Santoso', barang:'Baut M10x50mm', qty:15, status:'selesai' },
+  { doc:'KLR-2025-0309', tgl:'01 Apr 2025', div:'Maintenance', pemohon:'Andi Wijaya', barang:'Filter Hidrolik 10 Micron', qty:3, status:'selesai' },
+  { doc:'KLR-2025-0306', tgl:'31 Mar 2025', div:'Workshop', pemohon:'Rudi Hartono', barang:'Bearing 6204 SKF', qty:2, status:'selesai' },
+  { doc:'KLR-2025-0302', tgl:'29 Mar 2025', div:'Produksi', pemohon:'Siti Rahayu', barang:'V-Belt A48', qty:2, status:'selesai' },
+  { doc:'KLR-2025-0298', tgl:'27 Mar 2025', div:'Engineering', pemohon:'Doni Prasetyo', barang:'Kabel NYY 4x6mm', qty:50, status:'selesai' },
+  { doc:'KLR-2025-0295', tgl:'25 Mar 2025', div:'Maintenance', pemohon:'Eko Susanto', barang:'Oli Hidrolik ISO 46', qty:20, status:'selesai' },
+  { doc:'KLR-2025-0291', tgl:'22 Mar 2025', div:'Proyek Lapangan', pemohon:'Hendra Gunawan', barang:'Wrench 17mm', qty:2, status:'selesai' },
+  { doc:'KLR-2025-0287', tgl:'20 Mar 2025', div:'Engineering', pemohon:'Budi Santoso', barang:'Seal NBR 50mm', qty:5, status:'pending' },
+];
+
+const dataRetur = [
+  { doc:'RTR-2025-0089', tgl:'01 Apr 2025', jenis:'ke Supplier', ref:'TRB-2025-0377', barang:'V-Belt A48', qty:10, alasan:'Tidak Sesuai Spesifikasi', status:'pending' },
+  { doc:'RTR-2025-0085', tgl:'28 Mar 2025', jenis:'dari Divisi', ref:'KLR-2025-0271', barang:'Baut M10x50mm', qty:30, alasan:'Kelebihan Order', status:'selesai' },
+  { doc:'RTR-2025-0081', tgl:'20 Mar 2025', jenis:'ke Supplier', ref:'TRB-2025-0342', barang:'Seal NBR 40mm', qty:5, alasan:'Barang Rusak', status:'selesai' },
+  { doc:'RTR-2025-0078', tgl:'15 Mar 2025', jenis:'dari Divisi', ref:'KLR-2025-0255', barang:'Oli Hidrolik ISO 32', qty:10, alasan:'Kelebihan Order', status:'selesai' },
+  { doc:'RTR-2025-0074', tgl:'10 Mar 2025', jenis:'ke Supplier', ref:'TRB-2025-0320', barang:'Filter Udara 50mm', qty:2, alasan:'Barang Rusak', status:'pending' },
+];
+
+const dataOpname = [
+  { kode:'BOLT-M10-50', nama:'Baut M10x50mm', sistem:200, fisik:183, ket:'' },
+  { kode:'PUMP-HYD-001', nama:'Pompa Hidrolik 5HP', sistem:2, fisik:1, ket:'1 unit dalam perbaikan' },
+  { kode:'VALVE-BALL-3/4', nama:'Valve Ball 3/4 inch', sistem:24, fisik:24, ket:'' },
+  { kode:'SEAL-NBR-50', nama:'Seal NBR 50mm', sistem:10, fisik:8, ket:'Selisih 2 pcs' },
+  { kode:'CABLE-NYY-4X6', nama:'Kabel NYY 4x6mm', sistem:340, fisik:340, ket:'' },
+  { kode:'BEARING-6204', nama:'Bearing 6204 SKF', sistem:18, fisik:18, ket:'' },
+  { kode:'OIL-HYD-46', nama:'Oli Hidrolik ISO 46', sistem:120, fisik:118, ket:'Terpakai tanpa bon' },
+  { kode:'BELT-V-A48', nama:'V-Belt A48', sistem:2, fisik:2, ket:'' },
+  { kode:'CYL-PNEU-63', nama:'Silinder Pneumatik 63mm', sistem:5, fisik:6, ket:'Selisih +1, cek penerimaan' },
+  { kode:'FILTER-HYD-10', nama:'Filter Hidrolik 10 Micron', sistem:3, fisik:3, ket:'' },
+];
+
+// ===== RENDER FUNCTIONS =====
+function statusChip(s) {
+  const m = { selesai:'chip-green', pending:'chip-yellow', retur:'chip-red', berlangsung:'chip-cyan', kritis:'chip-red', normal:'chip-green', overstock:'chip-cyan', 'belum dicek':'chip-gray', sesuai:'chip-green', 'selisih +':'chip-cyan', 'selisih −':'chip-red' };
+  const cl = m[s] || 'chip-gray';
+  return `<span class="chip ${cl}"><span class="chip-dot"></span>${s.toUpperCase()}</span>`;
+}
+
+function renderTerima() {
+  const tb = document.getElementById('tbl-terima');
+  tb.innerHTML = dataTerima.map(r => `<tr>
+    <td class="mono" style="color:var(--yellow)">${r.doc}</td>
+    <td>${r.tgl}</td>
+    <td class="bold">${r.supplier}</td>
+    <td>${r.barang}</td>
+    <td class="num" style="color:var(--text1)">${r.qty}</td>
+    <td>${r.sat}</td>
+    <td>${statusChip(r.status)}</td>
+    <td><button class="btn-secondary" style="padding:4px 10px;font-size:12px">Detail</button></td>
+  </tr>`).join('');
+}
+
+function renderKeluar() {
+  const tb = document.getElementById('tbl-keluar');
+  tb.innerHTML = dataKeluar.map(r => `<tr>
+    <td class="mono" style="color:var(--green)">${r.doc}</td>
+    <td>${r.tgl}</td>
+    <td><span class="chip chip-cyan" style="font-size:10px">${r.div}</span></td>
+    <td class="bold">${r.pemohon}</td>
+    <td>${r.barang}</td>
+    <td class="num" style="color:var(--text1)">${r.qty}</td>
+    <td>${statusChip(r.status)}</td>
+    <td><button class="btn-secondary" style="padding:4px 10px;font-size:12px">Detail</button></td>
+  </tr>`).join('');
+}
+
+function renderRetur() {
+  const tb = document.getElementById('tbl-retur');
+  tb.innerHTML = dataRetur.map(r => `<tr>
+    <td class="mono" style="color:var(--red)">${r.doc}</td>
+    <td>${r.tgl}</td>
+    <td><span class="chip chip-gray" style="font-size:10px">${r.jenis}</span></td>
+    <td class="mono" style="font-size:12px;color:var(--text3)">${r.ref}</td>
+    <td>${r.barang}</td>
+    <td class="num">${r.qty}</td>
+    <td style="font-size:12px;color:var(--text3)">${r.alasan}</td>
+    <td>${statusChip(r.status)}</td>
+  </tr>`).join('');
+}
+
+function renderLaporan() {
+  const tb = document.getElementById('tbl-laporan');
+  tb.innerHTML = dataItems.map(r => `<tr>
+    <td class="mono" style="color:var(--yellow);font-size:12px">${r.kode}</td>
+    <td class="bold">${r.nama}</td>
+    <td><span class="chip chip-gray" style="font-size:10px">${r.kat}</span></td>
+    <td class="num" style="color:var(--green)">+${Math.floor(Math.random()*80+20)}</td>
+    <td class="num" style="color:var(--red)">-${Math.floor(Math.random()*60+10)}</td>
+    <td class="num bold" style="color:var(--text1)">${r.stok}</td>
+    <td class="num" style="color:var(--text3)">${r.min}</td>
+    <td>${statusChip(r.status)}</td>
+  </tr>`).join('');
+}
+
+function renderOpname() {
+  const tb = document.getElementById('tbl-opname');
+  tb.innerHTML = dataOpname.map(r => {
+    const sel = r.fisik - r.sistem;
+    const selStr = sel === 0 ? '<span style="color:var(--text3)">0</span>' :
+      sel > 0 ? `<span style="color:var(--cyan)">+${sel}</span>` : `<span style="color:var(--red)">${sel}</span>`;
+    const st = sel === 0 ? 'sesuai' : sel > 0 ? 'selisih +' : 'selisih −';
+    return `<tr>
+      <td class="mono" style="font-size:12px;color:var(--yellow)">${r.kode}</td>
+      <td class="bold">${r.nama}</td>
+      <td class="num">${r.sistem}</td>
+      <td class="num" style="color:var(--text1)">${r.fisik}</td>
+      <td class="num">${selStr}</td>
+      <td style="font-size:12px;color:var(--text3)">${r.ket||'—'}</td>
+    </tr>`;
+  }).join('');
+}
+
+let masterView = 'grid';
+function setView(v) {
+  masterView = v;
+  document.getElementById('master-grid-view').style.display = v==='grid'?'block':'none';
+  document.getElementById('master-list-view').style.display = v==='list'?'block':'none';
+  document.getElementById('vt-grid').classList.toggle('active', v==='grid');
+  document.getElementById('vt-list').classList.toggle('active', v==='list');
+}
+
+function renderMaster(items) {
+  const grid = document.getElementById('item-grid');
+  const tb   = document.getElementById('tbl-master');
+  grid.innerHTML = items.map(r => {
+    const col = r.status==='kritis'?'var(--red)':r.status==='normal'?'var(--green)':'var(--cyan)';
+    return `<div class="item-card">
+      <div class="item-code">${r.kode}</div>
+      <div class="item-name">${r.nama}</div>
+      <div class="item-cat">${r.kat} · Rak ${r.rak}</div>
+      <div class="item-stock-row">
+        <div>
+          <div class="item-stock-num" style="color:${col}">${r.stok}</div>
+          <div style="font-size:11px;color:var(--text3)">${r.sat} · Min: ${r.min}</div>
+        </div>
+        ${statusChip(r.status)}
+      </div>
+    </div>`;
+  }).join('');
+  tb.innerHTML = items.map(r => `<tr>
+    <td class="mono" style="color:var(--yellow);font-size:12px">${r.kode}</td>
+    <td class="bold">${r.nama}</td>
+    <td>${r.kat}</td>
+    <td>${r.sat}</td>
+    <td class="mono" style="font-size:12px;color:var(--text3)">${r.rak}</td>
+    <td class="num">${r.min}</td>
+    <td class="num bold" style="color:${r.status==='kritis'?'var(--red)':'var(--text1)'}">${r.stok}</td>
+    <td>${statusChip(r.status)}</td>
+  </tr>`).join('');
+}
+
+function filterMaster() {
+  const q   = (document.getElementById('master-search').value||'').toLowerCase();
+  const cat = document.getElementById('master-cat').value;
+  const f   = dataItems.filter(i =>
+    (!q || i.kode.toLowerCase().includes(q) || i.nama.toLowerCase().includes(q) || i.kat.toLowerCase().includes(q)) &&
+    (!cat || i.kat === cat)
+  );
+  renderMaster(f);
+}
+
+function renderCharts() {
+  // Masuk vs Keluar bar chart
+  const mkData = [
+    {label:'Mekanik', masuk:320, keluar:187},
+    {label:'Elektrikal', masuk:120, keluar:87},
+    {label:'Hidrolik', masuk:80, keluar:56},
+    {label:'Pneumatik', masuk:40, keluar:22},
+    {label:'Consumable', masuk:200, keluar:148},
+  ];
+  const maxMK = Math.max(...mkData.map(d=>Math.max(d.masuk,d.keluar)));
+  document.getElementById('chart-masuk-keluar').innerHTML = mkData.map(d=>`
+    <div class="bar-row">
+      <div class="bar-label">${d.label}</div>
+      <div style="flex:1;display:flex;flex-direction:column;gap:3px">
+        <div class="bar-track"><div class="bar-fill" style="width:${d.masuk/maxMK*100}%;background:var(--green)"></div></div>
+        <div class="bar-track"><div class="bar-fill" style="width:${d.keluar/maxMK*100}%;background:var(--red)"></div></div>
+      </div>
+      <div class="bar-val" style="font-size:10px;line-height:1.8">
+        <span style="color:var(--green)">+${d.masuk}</span><br>
+        <span style="color:var(--red)">-${d.keluar}</span>
+      </div>
+    </div>
+  `).join('')
+  + `<div style="display:flex;gap:16px;margin-top:8px;font-size:11px;font-family:var(--mono)">
+    <span style="color:var(--green)">▰ Masuk</span>
+    <span style="color:var(--red)">▰ Keluar</span>
+  </div>`;
+
+  // Stok per kategori
+  const cats = {};
+  dataItems.forEach(i => { cats[i.kat] = (cats[i.kat]||0) + i.stok; });
+  const catArr = Object.entries(cats).sort((a,b)=>b[1]-a[1]);
+  const maxCat = catArr[0][1];
+  const colors = ['var(--yellow)','var(--green)','var(--cyan)','var(--orange)','var(--red)'];
+  document.getElementById('chart-kategori').innerHTML = catArr.map((c,i)=>`
+    <div class="bar-row">
+      <div class="bar-label">${c[0]}</div>
+      <div class="bar-track"><div class="bar-fill" style="width:${c[1]/maxCat*100}%;background:${colors[i%colors.length]}"></div></div>
+      <div class="bar-val">${c[1]}</div>
+    </div>
+  `).join('');
+}
+
+// ===== NAVIGATION =====
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  const btns = document.querySelectorAll('.nav-btn');
+  const labels = {home:'Dashboard',terima:'Penerimaan',keluar:'Pengeluaran',retur:'Retur',laporan:'Laporan Stok',opname:'Stok Opname',master:'Master Barang'};
+  btns.forEach(b => { if(b.textContent.trim()===labels[id]) b.classList.add('active'); });
+  window.scrollTo(0,0);
+  if(id==='terima' && !document.getElementById('tbl-terima').innerHTML) renderTerima();
+  if(id==='keluar' && !document.getElementById('tbl-keluar').innerHTML) renderKeluar();
+  if(id==='retur'  && !document.getElementById('tbl-retur').innerHTML)  renderRetur();
+  if(id==='laporan'){ renderLaporan(); renderCharts(); }
+  if(id==='opname' && !document.getElementById('tbl-opname').innerHTML) renderOpname();
+  if(id==='master' && !document.getElementById('item-grid').innerHTML)  renderMaster(dataItems);
+}
+
+// ===== MODAL =====
+function openModal(id) {
+  document.getElementById(id).classList.add('open');
+  const f = document.getElementById(id).querySelector('input[type=date]');
+  if(f) f.valueAsDate = new Date();
+}
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+function saveAndClose(id) {
+  closeModal(id);
+  // toast-like feedback
+  const t = document.createElement('div');
+  t.style.cssText = 'position:fixed;bottom:48px;right:24px;background:var(--green);color:#000;padding:10px 20px;border-radius:6px;font-family:var(--head);font-weight:700;font-size:14px;z-index:999;transition:opacity 0.5s';
+  t.textContent = '✓ Data berhasil disimpan!';
+  document.body.appendChild(t);
+  setTimeout(()=>{ t.style.opacity='0'; setTimeout(()=>t.remove(),500); }, 2500);
+}
+
+// Close modal on overlay click
+document.querySelectorAll('.modal-overlay').forEach(o => {
+  o.addEventListener('click', e => { if(e.target===o) o.classList.remove('open'); });
+});
+
+// ===== CLOCK =====
+function updateClock() {
+  const now = new Date();
+  document.getElementById('clock').textContent =
+    now.toLocaleTimeString('id-ID', {hour:'2-digit',minute:'2-digit',second:'2-digit'});
+}
+setInterval(updateClock, 1000);
+updateClock();
+
+// ===== TICKER =====
+const tickerItems = [
+  {label:'STOK KRITIS', val:'Pompa Hidrolik 5HP — Sisa 1 unit'},
+  {label:'STOK KRITIS', val:'V-Belt A48 — Sisa 2 pcs'},
+  {label:'STOK KRITIS', val:'Seal NBR 50mm — Sisa 8 pcs'},
+  {label:'PENERIMAAN', val:'TRB-2025-0401 · 200 Pcs Baut M10 dari PT. Sinar Teknik'},
+  {label:'PENGELUARAN', val:'KLR-2025-0311 · 15 Pcs Baut M10 ke Divisi Engineering'},
+  {label:'RETUR', val:'RTR-2025-0089 · V-Belt A48 retur ke supplier — Pending'},
+  {label:'OPNAME', val:'Stok Opname April 2025 — Progress 79.5% · Selisih: 7 item'},
+  {label:'INFO', val:'Total 312 item terdaftar · 14 item di bawah stok minimum'},
+];
+function buildTicker() {
+  const inner = document.getElementById('ticker-inner');
+  const items = [...tickerItems,...tickerItems];
+  inner.innerHTML = items.map(i=>`<span class="ticker-item"><span>${i.label}</span>${i.val}</span>`).join('');
+}
+buildTicker();
+
+// ===== INIT =====
+renderTerima(); // preload first table for faster UX
+</script>
+</body>
+</html>
