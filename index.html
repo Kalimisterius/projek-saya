@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SMG DAVY [PORT 5180]</title>
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Barlow+Condensed:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+
+<!-- LOGIN PAGE -->
+<div id="page-login">
+  <div class="login-bg-decor"></div>
+  <div class="login-card">
+    <div class="login-logo">DP</div>
+    <h2>SMG DAVY</h2>
+    <p>Warehouse Management System</p>
+    
+    <div class="login-field">
+      <label>Username</label>
+      <div class="login-input-wrap">
+        <input type="text" placeholder="Masukkan username" value="admin">
+      </div>
+    </div>
+    
+    <div class="login-field" style="margin-bottom: 24px;">
+      <label>Password</label>
+      <div class="login-input-wrap">
+        <input type="password" placeholder="••••••••" value="password">
+      </div>
+    </div>
+    
+    <button class="btn-login" onclick="handleLogin()">Masuk ke Sistem</button>
+    
+    <div class="login-footer">
+      Lupa password? Hubungi <a href="#">IT Support</a>
+    </div>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header id="header">
+  <div class="hdr-brand">
+    <div class="hdr-logo">DP</div>
+    <div>
+      <div class="hdr-title">SMG DAVY</div>
+      <div class="hdr-sub">Gudang &amp; Persediaan</div>
+    </div>
+  </div>
+  <nav class="hdr-nav">
+    <button class="nav-btn active" onclick="showPage('home')"><i class="ph ph-layout"></i>Dashboard</button>
+    <button class="nav-btn" onclick="showPage('terima')"><i class="ph ph-arrow-square-down"></i>Penerimaan</button>
+    <button class="nav-btn" onclick="showPage('keluar')"><i class="ph ph-arrow-square-up"></i>Pengeluaran</button>
+    <button class="nav-btn" onclick="showPage('retur')"><i class="ph ph-arrows-counter-clockwise"></i>Retur</button>
+    <button class="nav-btn" onclick="showPage('laporan')"><i class="ph ph-chart-line-up"></i>Laporan Stok</button>
+    <button class="nav-btn" onclick="showPage('opname')"><i class="ph ph-magnifying-glass-plus"></i>Stok Opname</button>
+    <button class="nav-btn" onclick="showPage('master')"><i class="ph ph-package"></i>Master Barang</button>
+  </nav>
+  <div class="hdr-right">
+    <span id="clock">--:--:--</span>
+    <div class="user-chip">
+      <div class="user-avatar"><i class="ph ph-user"></i></div>
+      <div class="user-info" style="cursor:pointer" onclick="handleLogout()">
+        <div class="user-name">Admin Gudang</div>
+        <div class="user-role">PT. Davy Primatehnik (Keluar)</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- MODAL: TERIMA BARANG -->
+<div class="modal-overlay" id="modal-terima">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title"><i class="ph ph-factory"></i> Terima Barang Baru</div>
+      <button class="modal-close" onclick="closeModal('modal-terima')"><i class="ph ph-x"></i></button>
+    </div>
+    <div class="modal-body">
+      <div class="form-row">
+        <label>No. Dokumen Penerimaan</label>
+        <input type="text" value="TRB-2025-0412" readonly style="color:var(--yellow)">
+      </div>
+      <div class="form-grid-2">
+        <div class="form-row">
+          <label>Tanggal Terima</label>
+          <input type="date" id="f-tgl-terima">
+        </div>
+        <div class="form-row">
+          <label>No. PO / Surat Jalan</label>
+          <input type="text" placeholder="SJ-2025-XXXX">
+        </div>
+      </div>
+      <div class="form-row">
+        <label>Nama Supplier</label>
+        <input type="text" id="f-t-sup" list="list-sups" placeholder="Cari/Ketik Supplier...">
+      </div>
+      <div class="form-row">
+        <label>Barang</label>
+        <input type="text" id="f-t-barang" list="list-items-names" placeholder="Cari Nama Barang...">
+        <datalist id="list-items-names"></datalist>
+      </div>
+      <div class="form-grid-2">
+        <div class="form-row">
+          <label>Jumlah Terima</label>
+          <input type="number" placeholder="0" min="1">
+        </div>
+        <div class="form-row">
+          <label>Satuan</label>
+          <select><option>Pcs</option><option>Box</option><option>Kg</option><option>Liter</option><option>Set</option></select>
+        </div>
+      </div>
+      <div class="form-row">
+        <label>Kondisi Barang</label>
+        <select><option>Baik / Good</option><option>Ada Kerusakan Minor</option><option>Rusak / Retur</option></select>
+      </div>
+      <div class="form-row">
+        <label>Catatan</label>
+        <textarea placeholder="Catatan penerimaan..."></textarea>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-secondary" onclick="closeModal('modal-terima')">Batal</button>
+      <button class="btn-primary" onclick="saveAndClose('modal-terima')">✓ Simpan Penerimaan</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: KELUAR BARANG -->
+<div class="modal-overlay" id="modal-keluar">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">📤 Pengeluaran Barang</div>
+      <button class="modal-close" onclick="closeModal('modal-keluar')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-row">
+        <label>No. Dokumen Pengeluaran</label>
+        <input type="text" value="KLR-2025-0315" readonly style="color:var(--yellow)">
+      </div>
+      <div class="form-grid-2">
+        <div class="form-row">
+          <label>Tanggal Keluar</label>
+          <input type="date">
+        </div>
+        <div class="form-row">
+          <label>No. Permintaan Barang</label>
+          <input type="text" placeholder="PM-2025-XXXX">
+        </div>
+      </div>
+      <div class="form-row">
+        <label>Divisi / Departemen</label>
+        <select>
+          <option>Engineering</option><option>Maintenance</option>
+          <option>Produksi</option><option>Workshop</option><option>Proyek Lapangan</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <label>Nama Pemohon</label>
+        <input type="text" placeholder="Nama pemohon barang">
+      </div>
+      <div class="form-row">
+        <label>Barang</label>
+        <input type="text" id="f-k-barang" list="list-items-names" placeholder="Cari Nama Barang...">
+      </div>
+      <div class="form-grid-2">
+        <div class="form-row">
+          <label>Jumlah Keluar</label>
+          <input type="number" placeholder="0" min="1">
+        </div>
+        <div class="form-row">
+          <label>Satuan</label>
+          <select><option>Pcs</option><option>Box</option><option>Kg</option><option>Liter</option><option>Set</option></select>
+        </div>
+      </div>
+      <div class="form-row">
+        <label>Tujuan / Keperluan</label>
+        <textarea placeholder="Deskripsi penggunaan barang..."></textarea>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-secondary" onclick="closeModal('modal-keluar')">Batal</button>
+      <button class="btn-primary" onclick="saveAndClose('modal-keluar')">✓ Proses Pengeluaran</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: RETUR BARANG -->
+<div class="modal-overlay" id="modal-retur">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">🔄 Retur Barang</div>
+      <button class="modal-close" onclick="closeModal('modal-retur')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-row">
+        <label>No. Dokumen Retur</label>
+        <input type="text" value="RTR-2025-0089" readonly style="color:var(--yellow)">
+      </div>
+      <div class="form-grid-2">
+        <div class="form-row">
+          <label>Tanggal Retur</label>
+          <input type="date">
+        </div>
+        <div class="form-row">
+          <label>Jenis Retur</label>
+          <select>
+            <option>Retur ke Supplier</option>
+            <option>Retur dari Divisi</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <label>Referensi Dokumen Asal</label>
+        <input type="text" placeholder="No. TRB / KLR">
+      </div>
+      <div class="form-row">
+        <label>Barang</label>
+        <input type="text" id="f-r-barang" list="list-items-names" placeholder="Cari Nama Barang...">
+      </div>
+      <div class="form-grid-2">
+        <div class="form-row">
+          <label>Jumlah Retur</label>
+          <input type="number" placeholder="0">
+        </div>
+        <div class="form-row">
+          <label>Alasan Retur</label>
+          <select>
+            <option>Barang Rusak</option>
+            <option>Tidak Sesuai Spesifikasi</option>
+            <option>Kelebihan Order</option>
+            <option>Kadaluarsa</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <label>Keterangan</label>
+        <textarea placeholder="Detail alasan retur..."></textarea>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-secondary" onclick="closeModal('modal-retur')">Batal</button>
+      <button class="btn-primary" onclick="saveAndClose('modal-retur')">✓ Catat Retur</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: MASTER BARANG -->
+<div class="modal-overlay" id="modal-master">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">➕ Tambah Master Barang</div>
+      <button class="modal-close" onclick="closeModal('modal-master')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-grid-2">
+        <div class="form-row">
+          <label>Kode Barang</label>
+          <input type="text" id="f-m-kode" placeholder="cth: PUMP-HYD-002">
+        </div>
+        <div class="form-row">
+          <label>Kategori</label>
+          <input type="text" id="f-m-kat" list="list-cats" placeholder="cth: Mekanik">
+          <datalist id="list-cats"></datalist>
+        </div>
+      </div>
+      <div class="form-row">
+        <label>Nama Barang</label>
+        <input type="text" id="f-m-nama" placeholder="Nama lengkap barang">
+      </div>
+      <div class="form-row">
+        <label>Spesifikasi / Deskripsi</label>
+        <textarea placeholder="Spesifikasi teknis barang..."></textarea>
+      </div>
+      <div class="form-grid-2">
+        <div class="form-row">
+          <label>Satuan</label>
+          <select id="f-m-sat"><option>Pcs</option><option>Box</option><option>Kg</option><option>Liter</option><option>Set</option><option>Meter</option></select>
+        </div>
+        <div class="form-row">
+          <label>Lokasi Rak</label>
+          <input type="text" id="f-m-rak" placeholder="cth: A-01-03">
+        </div>
+      </div>
+      <div class="form-grid-2">
+        <div class="form-row">
+          <label>Stok Minimum</label>
+          <input type="number" id="f-m-min" placeholder="0">
+        </div>
+        <div class="form-row">
+          <label>Stok Awal / Saat Ini</label>
+          <input type="number" id="f-m-stok" placeholder="0">
+        </div>
+      </div>
+      <div class="form-row">
+        <label>Supplier Utama</label>
+        <input type="text" id="f-m-sup" list="list-sups" placeholder="cth: PT. Nama Supplier">
+        <datalist id="list-sups"></datalist>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-secondary" onclick="closeModal('modal-master')">Batal</button>
+      <button class="btn-primary" onclick="saveAndClose('modal-master')">✓ Tambah Barang</button>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<main id="main">
+
+  <!-- ======================== HOME ======================== -->
+  <div id="page-home" class="page active">
+    <div style="padding: 32px 32px 0;">
+      <div class="home-hero">
+        <h1>SISTEM MANAJEMEN <span>GUDANG</span></h1>
+        <p>PT. DAVY PRIMATEHNIK — DIVISI GUDANG &amp; PERSEDIAAN BARANG</p>
+      </div>
+    </div>
+
+    <!-- ECOSYSTEM DIAGRAM -->
+    <div class="ecosystem">
+      <svg class="eco-svg" viewBox="0 0 900 630" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+            <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1A2028" stroke-width="0.5"/>
+          </pattern>
+        </defs>
+        <rect width="900" height="630" fill="url(#grid)"/>
+        <circle cx="450" cy="315" r="78" fill="rgba(245,197,24,0.04)" stroke="#F5C518" stroke-width="0.5" class="hub-ring2"/>
+        <circle cx="450" cy="315" r="62" fill="rgba(245,197,24,0.06)" stroke="#F5C518" stroke-width="1" class="hub-ring"/>
+        <circle cx="450" cy="315" r="48" fill="#0F1215" stroke="#F5C518" stroke-width="2"/>
+        <polygon points="450,276 481,294 481,336 450,354 419,336 419,294" fill="#F5C518"/>
+        <text x="450" y="309" text-anchor="middle" fill="#000" font-family="Rajdhani,sans-serif" font-weight="700" font-size="16" letter-spacing="1">SMG</text>
+        <text x="450" y="328" text-anchor="middle" fill="#000" font-family="Rajdhani,sans-serif" font-weight="500" font-size="10" letter-spacing="2">DAVY</text>
+        <line x1="411" y1="285" x2="235" y2="158" stroke="#F5C518" stroke-width="1.5" stroke-opacity="0.4" stroke-dasharray="6 4" class="dash-line"/>
+        <line x1="489" y1="285" x2="668" y2="158" stroke="#3AC97A" stroke-width="1.5" stroke-opacity="0.4" stroke-dasharray="6 4" class="dash-line" style="animation-delay:-0.5s"/>
+        <line x1="402" y1="315" x2="195" y2="315" stroke="#E54848" stroke-width="1.5" stroke-opacity="0.4" stroke-dasharray="6 4" class="dash-line" style="animation-delay:-1s"/>
+        <line x1="498" y1="315" x2="706" y2="315" stroke="#2DD4BF" stroke-width="1.5" stroke-opacity="0.4" stroke-dasharray="6 4" class="dash-line" style="animation-delay:-1.5s"/>
+        <line x1="411" y1="345" x2="235" y2="472" stroke="#F5C518" stroke-width="1.5" stroke-opacity="0.4" stroke-dasharray="6 4" class="dash-line" style="animation-delay:-2s"/>
+        <line x1="489" y1="345" x2="668" y2="472" stroke="#2DD4BF" stroke-width="1.5" stroke-opacity="0.4" stroke-dasharray="6 4" class="dash-line" style="animation-delay:-2.5s"/>
+      </svg>
+
+      <!-- MODULE CARDS (HTML positioned) -->
+      <div class="mod-card mc-0" onclick="showPage('terima')">
+        <div class="mod-icon"><i class="ph ph-factory"></i></div>
+        <div class="mod-name">Penerimaan Barang</div>
+        <div class="mod-count">28 transaksi bulan ini</div>
+        <span class="mod-badge badge-yellow">MASUK</span>
+      </div>
+      <div class="mod-card mc-1" onclick="showPage('keluar')">
+        <div class="mod-icon"><i class="ph ph-export"></i></div>
+        <div class="mod-name">Pengeluaran Barang</div>
+        <div class="mod-count">41 transaksi bulan ini</div>
+        <span class="mod-badge badge-green">KELUAR</span>
+      </div>
+      <div class="mod-card mc-2" onclick="showPage('retur')">
+        <div class="mod-icon"><i class="ph ph-arrows-counter-clockwise"></i></div>
+        <div class="mod-name">Retur Barang</div>
+        <div class="mod-count">5 retur pending</div>
+        <span class="mod-badge badge-red">RETUR</span>
+      </div>
+      <div class="mod-card mc-3" onclick="showPage('laporan')">
+        <div class="mod-icon"><i class="ph ph-chart-line-up"></i></div>
+        <div class="mod-name">Laporan Stok</div>
+        <div class="mod-count">Update realtime</div>
+        <span class="mod-badge badge-cyan">LAPORAN</span>
+      </div>
+      <div class="mod-card mc-4" onclick="showPage('opname')">
+        <div class="mod-icon"><i class="ph ph-magnifying-glass-plus"></i></div>
+        <div class="mod-name">Stok Opname</div>
+        <div class="mod-count">Periode Apr 2025</div>
+        <span class="mod-badge badge-yellow">OPNAME</span>
+      </div>
+      <div class="mod-card mc-5" onclick="showPage('master')">
+        <div class="mod-icon"><i class="ph ph-package"></i></div>
+        <div class="mod-name">Master Barang</div>
+        <div class="mod-count">312 item terdaftar</div>
+        <span class="mod-badge badge-cyan">MASTER</span>
+      </div>
+    </div>
+
+    <!-- STATS -->
+    <div style="padding: 0 32px;">
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-label">Total Stok Aktif</div>
+          <div class="stat-val yellow">312</div>
+          <div class="stat-sub">item terdaftar</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Nilai Stok Estimasi</div>
+          <div class="stat-val green">Rp 4.2M</div>
+          <div class="stat-sub">bulan April 2025</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Stok Kritis</div>
+          <div class="stat-val red">14</div>
+          <div class="stat-sub">di bawah minimum</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Transaksi Hari Ini</div>
+          <div class="stat-val cyan">7</div>
+          <div class="stat-sub">3 masuk · 4 keluar</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================== PENERIMAAN ======================== -->
+  <div id="page-terima" class="page mod-page">
+    <div class="page-header">
+      <div class="page-header-left">
+        <div class="page-icon"><i class="ph ph-factory"></i></div>
+        <div>
+          <div class="page-title">Penerimaan Barang</div>
+          <div class="page-breadcrumb">SMG DAVY / PENERIMAAN</div>
+        </div>
+      </div>
+      <button class="btn-primary" onclick="openModal('modal-terima')"><i class="ph ph-plus-circle"></i> Terima Barang</button>
+    </div>
+    <div class="sub-stats">
+      <div class="stat-card">
+        <div class="stat-label">Total Penerimaan Bulan Ini</div>
+        <div class="stat-val yellow">28</div>
+        <div class="stat-sub">dokumen</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Pending Verifikasi</div>
+        <div class="stat-val red">3</div>
+        <div class="stat-sub">perlu dicek</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Supplier Aktif</div>
+        <div class="stat-val cyan">12</div>
+        <div class="stat-sub">bulan ini</div>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <div class="table-toolbar">
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input type="text" placeholder="Cari no. dokumen / barang...">
+        </div>
+        <select class="filter-select">
+          <option>Semua Status</option>
+          <option>Selesai</option>
+          <option>Pending</option>
+          <option>Retur</option>
+        </select>
+        <select class="filter-select">
+          <option>April 2025</option>
+          <option>Maret 2025</option>
+          <option>Februari 2025</option>
+        </select>
+      </div>
+      <table>
+        <thead><tr>
+          <th>No. Dokumen</th><th>Tanggal</th><th>Supplier</th>
+          <th>Barang</th><th>Qty</th><th>Satuan</th>
+          <th>Status</th><th>Aksi</th>
+        </tr></thead>
+        <tbody id="tbl-terima"></tbody>
+      </table>
+      <div class="tbl-pagination">
+        <span>Menampilkan 1–10 dari 28 record</span>
+        <div class="tbl-pages">
+          <button class="pg-btn active">1</button>
+          <button class="pg-btn">2</button>
+          <button class="pg-btn">3</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================== PENGELUARAN ======================== -->
+  <div id="page-keluar" class="page mod-page">
+    <div class="page-header">
+      <div class="page-header-left">
+        <div class="page-icon">📤</div>
+        <div>
+          <div class="page-title">Pengeluaran Barang</div>
+          <div class="page-breadcrumb">SMG DAVY / PENGELUARAN</div>
+        </div>
+      </div>
+      <button class="btn-primary" onclick="openModal('modal-keluar')">+ Keluarkan Barang</button>
+    </div>
+    <div class="sub-stats">
+      <div class="stat-card">
+        <div class="stat-label">Total Pengeluaran Bulan Ini</div>
+        <div class="stat-val yellow">41</div>
+        <div class="stat-sub">dokumen</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Divisi Terbanyak</div>
+        <div class="stat-val green" style="font-size:18px">Engineering</div>
+        <div class="stat-sub">18 permintaan</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Barang Terbanyak Keluar</div>
+        <div class="stat-val cyan" style="font-size:16px">BOLT-M10</div>
+        <div class="stat-sub">120 pcs bulan ini</div>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <div class="table-toolbar">
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input type="text" placeholder="Cari dokumen / barang / divisi...">
+        </div>
+        <select class="filter-select">
+          <option>Semua Divisi</option>
+          <option>Engineering</option>
+          <option>Maintenance</option>
+          <option>Produksi</option>
+          <option>Workshop</option>
+        </select>
+      </div>
+      <table>
+        <thead><tr>
+          <th>No. Dokumen</th><th>Tanggal</th><th>Divisi</th>
+          <th>Pemohon</th><th>Barang</th><th>Qty</th>
+          <th>Status</th><th>Aksi</th>
+        </tr></thead>
+        <tbody id="tbl-keluar"></tbody>
+      </table>
+      <div class="tbl-pagination">
+        <span>Menampilkan 1–10 dari 41 record</span>
+        <div class="tbl-pages">
+          <button class="pg-btn active">1</button>
+          <button class="pg-btn">2</button>
+          <button class="pg-btn">3</button>
+          <button class="pg-btn">4</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================== RETUR ======================== -->
+  <div id="page-retur" class="page mod-page">
+    <div class="page-header">
+      <div class="page-header-left">
+        <div class="page-icon">🔄</div>
+        <div>
+          <div class="page-title">Retur Barang</div>
+          <div class="page-breadcrumb">SMG DAVY / RETUR</div>
+        </div>
+      </div>
+      <button class="btn-primary" onclick="openModal('modal-retur')">+ Catat Retur</button>
+    </div>
+    <div class="sub-stats">
+      <div class="stat-card">
+        <div class="stat-label">Total Retur Bulan Ini</div>
+        <div class="stat-val yellow">8</div>
+        <div class="stat-sub">dokumen</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Pending Proses</div>
+        <div class="stat-val red">5</div>
+        <div class="stat-sub">menunggu konfirmasi</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Retur ke Supplier</div>
+        <div class="stat-val cyan">3</div>
+        <div class="stat-sub">dari divisi: 5</div>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <div class="table-toolbar">
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input type="text" placeholder="Cari dokumen retur...">
+        </div>
+        <select class="filter-select">
+          <option>Semua Jenis</option>
+          <option>Retur ke Supplier</option>
+          <option>Retur dari Divisi</option>
+        </select>
+        <select class="filter-select">
+          <option>Semua Status</option>
+          <option>Pending</option>
+          <option>Selesai</option>
+        </select>
+      </div>
+      <table>
+        <thead><tr>
+          <th>No. Retur</th><th>Tanggal</th><th>Jenis</th>
+          <th>Ref. Dokumen</th><th>Barang</th><th>Qty</th>
+          <th>Alasan</th><th>Status</th>
+        </tr></thead>
+        <tbody id="tbl-retur"></tbody>
+      </table>
+      <div class="tbl-pagination">
+        <span>Menampilkan 1–8 dari 8 record</span>
+        <div class="tbl-pages">
+          <button class="pg-btn active">1</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================== LAPORAN ======================== -->
+  <div id="page-laporan" class="page mod-page">
+    <div class="page-header">
+      <div class="page-header-left">
+        <div class="page-icon"><i class="ph ph-chart-line-up"></i></div>
+        <div>
+          <div class="page-title">Laporan Stok</div>
+          <div class="page-breadcrumb">SMG DAVY / LAPORAN</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px">
+        <button class="btn-secondary" onclick="showToast('Export Excel sedang disiapkan...', 'var(--yellow)')"><i class="ph ph-file-xls"></i> Export Excel</button>
+        <button class="btn-secondary" onclick="showToast('Fitur Print PDF akan segera hadir!', 'var(--cyan)')"><i class="ph ph-file-pdf"></i> Print PDF</button>
+      </div>
+    </div>
+
+    <div class="chart-grid">
+      <div class="chart-card">
+        <div class="chart-title"><i class="ph ph-chart-bar"></i> Tren Penerimaan vs Pengeluaran</div>
+        <div style="height: 300px; position: relative;">
+          <canvas id="mainChart"></canvas>
+        </div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-title"><i class="ph ph-chart-pie"></i> Komposisi Stok per Kategori</div>
+        <div style="height: 300px; position: relative;">
+          <canvas id="categoryChart"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <div class="table-toolbar">
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input type="text" placeholder="Cari kode / nama barang...">
+        </div>
+        <select class="filter-select">
+          <option>Semua Kategori</option>
+          <option>Mekanik</option><option>Elektrikal</option>
+          <option>Hidrolik</option><option>Pneumatik</option>
+        </select>
+        <select class="filter-select">
+          <option>Semua Status Stok</option>
+          <option>Normal</option>
+          <option>Kritis</option>
+          <option>Overstock</option>
+        </select>
+      </div>
+      <table>
+        <thead><tr>
+          <th>Kode Barang</th><th>Nama Barang</th><th>Kategori</th>
+          <th>Stok Masuk</th><th>Stok Keluar</th><th>Stok Akhir</th>
+          <th>Min Stok</th><th>Status</th>
+        </tr></thead>
+        <tbody id="tbl-laporan"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ======================== STOK OPNAME ======================== -->
+  <div id="page-opname" class="page mod-page">
+    <div class="page-header">
+      <div class="page-header-left">
+        <div class="page-icon">🔍</div>
+        <div>
+          <div class="page-title">Stok Opname</div>
+          <div class="page-breadcrumb">SMG DAVY / STOK OPNAME — PERIODE APRIL 2025</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px">
+        <button class="btn-secondary">⬇ Download Form</button>
+        <button class="btn-primary">✓ Finalisasi Opname</button>
+      </div>
+    </div>
+    <div class="opname-grid">
+      <div>
+        <div class="opname-info">
+          <div style="font-family:var(--head);font-weight:700;font-size:16px;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:16px;color:var(--yellow)">🔍 Info Opname</div>
+          <div class="info-row">
+            <span class="info-label">Periode</span>
+            <span class="info-val">April 2025</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Status</span>
+            <span class="chip chip-yellow"><span class="chip-dot"></span>Berlangsung</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Petugas</span>
+            <span class="info-val">Admin Gudang</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Total Item</span>
+            <span class="info-val">312 item</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Sudah Diperiksa</span>
+            <span class="info-val" style="color:var(--green)">248 item</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Selisih Ditemukan</span>
+            <span class="info-val" style="color:var(--red)">7 item</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Progress</span>
+            <span class="info-val">79.5%</span>
+          </div>
+          <div class="progress-bar" style="margin-top:12px">
+            <div class="progress-fill" style="width:79.5%"></div>
+          </div>
+        </div>
+      </div>
+      <div class="table-wrap" style="align-self:start">
+        <div class="table-toolbar">
+          <div class="search-box">
+            <span class="search-icon">🔍</span>
+            <input type="text" placeholder="Cari barang...">
+          </div>
+          <select class="filter-select">
+            <option>Semua</option>
+            <option>Sesuai</option>
+            <option>Selisih +</option>
+            <option>Selisih −</option>
+            <option>Belum Dicek</option>
+          </select>
+        </div>
+        <table>
+          <thead><tr>
+            <th>Kode</th><th>Nama Barang</th>
+            <th>Stok Sistem</th><th>Stok Fisik</th>
+            <th>Selisih</th><th>Keterangan</th>
+          </tr></thead>
+          <tbody id="tbl-opname"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================== MASTER BARANG ======================== -->
+  <div id="page-master" class="page mod-page">
+    <div class="page-header">
+      <div class="page-header-left">
+        <div class="page-icon">🗄️</div>
+        <div>
+          <div class="page-title">Master Barang</div>
+          <div class="page-breadcrumb">SMG DAVY / MASTER BARANG</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center">
+        <div class="view-toggle">
+          <button class="vt-btn active" id="vt-grid" onclick="setView('grid')">⊞</button>
+          <button class="vt-btn" id="vt-list" onclick="setView('list')">☰</button>
+        </div>
+        <button class="btn-secondary" onclick="openManageModal('cat')"><i class="ph ph-tag"></i> Kategori</button>
+        <button class="btn-secondary" onclick="openManageModal('sup')"><i class="ph ph-truck"></i> Supplier</button>
+        <button class="btn-secondary" style="color:var(--red); border-color:rgba(229,72,72,0.3)" onclick="handleResetData()">
+          <i class="ph ph-trash"></i> Reset Data
+        </button>
+        <button class="btn-primary" onclick="openModal('modal-master')"><i class="ph ph-plus-circle"></i> Tambah Barang</button>
+      </div>
+    </div>
+    <div class="sub-stats">
+      <div class="stat-card">
+        <div class="stat-label">Total Item Terdaftar</div>
+        <div class="stat-val yellow">312</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Stok Kritis</div>
+        <div class="stat-val red">14</div>
+        <div class="stat-sub">di bawah minimum</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Item Aktif</div>
+        <div class="stat-val green">298</div>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:10px;margin-bottom:16px;align-items:center">
+      <div class="search-box" style="max-width:100%;flex:1">
+        <span class="search-icon">🔍</span>
+        <input type="text" placeholder="Cari kode / nama barang / kategori..." id="master-search" oninput="filterMaster()">
+      </div>
+      <select class="filter-select" id="master-cat" onchange="filterMaster()">
+        <option value="">Semua Kategori</option>
+        <option>Mekanik</option><option>Elektrikal</option>
+        <option>Hidrolik</option><option>Pneumatik</option>
+        <option>Seal & Gasket</option><option>Alat Tangan</option><option>Consumable</option>
+      </select>
+    </div>
+    <div id="master-grid-view">
+      <div class="item-grid" id="item-grid"></div>
+    </div>
+    <div id="master-list-view" style="display:none">
+      <div class="table-wrap">
+        <table>
+          <thead><tr>
+            <th>Kode Barang</th><th>Nama Barang</th><th>Kategori</th>
+            <th>Satuan</th><th>Rak</th><th>Min</th><th>Stok</th>
+            <th>Status</th><th>Aksi</th>
+          </tr></thead>
+          <tbody id="tbl-master"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- TICKER -->
+<div id="ticker">
+  <div class="ticker-label">▶ LIVE INFO</div>
+  <div class="ticker-wrap">
+    <div class="ticker-inner" id="ticker-inner"></div>
+  </div>
+</div>
+
+<!-- MODAL: MANAGE CATEGORY / SUPPLIER -->
+<div class="modal-overlay" id="modal-manage">
+  <div class="modal" style="max-width: 400px;">
+    <div class="modal-header">
+      <div class="modal-title" id="manage-title">Kelola</div>
+      <button class="modal-close" onclick="closeModal('modal-manage')"><i class="ph ph-x"></i></button>
+    </div>
+    <div class="modal-body">
+      <div class="form-row" style="display:flex; gap:8px">
+        <input type="text" id="manage-input" placeholder="Tambah baru...">
+        <button class="btn-primary" onclick="handleAddItemToManage()" style="padding:0 15px"><i class="ph ph-plus"></i></button>
+      </div>
+      <div id="manage-list" style="margin-top:20px; display:flex; flex-direction:column; gap:8px; max-height:300px; overflow-y:auto; padding-right:5px">
+        <!-- Dynamic List -->
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TICKER -->
+<div id="ticker">
+  <div class="ticker-label">DAVY STATUS</div>
+  <div class="ticker-wrap">
+    <div class="ticker-inner" id="ticker-inner">
+      <!-- Dynamic Ticker -->
+    </div>
+  </div>
+</div>
+
+<!-- FLOATING QUICK ACTION -->
+<button class="fab-btn" onclick="openModal('modal-terima')" title="Cepat: Terima Barang">
+  <i class="ph ph-plus"></i>
+  <span>MASUK</span>
+</button>
+
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
